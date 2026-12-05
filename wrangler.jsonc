@@ -1,0 +1,39 @@
+{
+  // 一键部署模板：database_id 保持注释，由 Cloudflare 部署流程创建并绑定。
+  // 本地开发请复制为 wrangler.local.jsonc 后填写真实 id（见 wrangler.example.jsonc）。
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mqpay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-28",
+  "observability": { "enabled": true },
+
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/doc.html",
+      "/api.html",
+      "/demo.html",
+      "/result.html",
+      "/chaorder.html",
+      "/console",
+      "/console/",
+      "/console/index.html",
+    ],
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mqpay",
+      "migrations_dir": "migrations",
+      // "database_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    },
+  ],
+
+  "triggers": { "crons": ["* * * * *"] },
+
+  "vars": {},
+}
