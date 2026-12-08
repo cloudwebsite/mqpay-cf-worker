@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="MqPay">
+  <rect width="36" height="36" rx="10" fill="#2563eb"/>
+  <path d="M9 26V10.5h4.2L18 20.8 22.8 10.5H27V26h-3.6V15.6L18 25.4l-5.4-9.8V26H9Z" fill="#ffffff"/>
+  <path d="M13 8h10" stroke="#bfdbfe" stroke-width="2" stroke-linecap="round"/>
+</svg>
