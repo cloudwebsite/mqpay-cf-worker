@@ -74,7 +74,7 @@ export function MatchRulesPage() {
     <>
       <PageHeader
         title="匹配规则"
-        description="v4 以 templates（包名→官方标题→正文）为主；忽略词勿用裸「提现/账单/活动」。须含 dcep 包名 cn.gov.pbc.dcep"
+        description="v5 以 templates（包名→官方标题→正文）为主，含支付宝店员通；忽略词勿用裸「提现/账单/活动」。须含 dcep 包名 cn.gov.pbc.dcep"
         className="mb-4 border-b border-border pb-4"
       />
 

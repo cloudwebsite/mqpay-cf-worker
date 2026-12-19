@@ -9,11 +9,12 @@ import {
 } from '../src/modules/matchrules/matchrules.ts';
 
 const def = defaultAppMatchRules();
-assert.equal(def.version, 4);
+assert.equal(def.version, 5);
 assert.equal(def.watch_packages.dcep, 'cn.gov.pbc.dcep');
 assert.ok(def.match_keywords.includes('数字钱包'));
 assert.ok(def.match_keywords.includes('数字人民币钱包'));
 assert.ok(Array.isArray(def.templates) && def.templates.length > 0);
+assert.ok(def.templates.some((t) => t.id === 'alipay_dianyuantong'));
 assert.ok(!def.ignore_keywords.includes('提现'));
 assert.ok(def.ignore_keywords.includes('提现到账'));
 
@@ -34,6 +35,7 @@ const emptyTpl = normalizeMatchRules({
 assert.equal(emptyTpl.templates?.length, 0, '显式空 templates 应保留（兼容关键词路径）');
 
 assert.equal(titleAllowedForChannel(def, 'alipay', '你已成功收款0.80元'), true);
+assert.equal(titleAllowedForChannel(def, 'alipay', '店员通'), true);
 assert.equal(titleAllowedForChannel(def, 'alipay', '张三'), false);
 assert.equal(titleAllowedForChannel(def, 'wechat', '微信收款助手'), true);
 assert.equal(titleAllowedForChannel(def, 'wechat', ''), false, '空 title 在有模板时必填');

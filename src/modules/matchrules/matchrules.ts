@@ -59,6 +59,16 @@ function defaultTemplates(): MatchTemplate[] {
       money_from: 'content',
     },
     {
+      // 商家「店员通」推送：标题固定「店员通」，金额在正文「支付宝成功收款xx元」
+      id: 'alipay_dianyuantong',
+      channel: 'alipay',
+      pkg: 'com.eg.android.AlipayGphone',
+      title_equals: ['店员通'],
+      title_contains: [],
+      content_contains_any: ['成功收款'],
+      money_from: 'content',
+    },
+    {
       id: 'wechat_pay',
       channel: 'wechat',
       pkg: 'com.tencent.mm',
@@ -99,7 +109,7 @@ function defaultTemplates(): MatchTemplate[] {
 
 export function defaultAppMatchRules(): AppMatchRules {
   return {
-    version: 4,
+    version: 5,
     watch_packages: {
       wechat: 'com.tencent.mm',
       alipay: 'com.eg.android.AlipayGphone',
@@ -319,10 +329,10 @@ function validateMatchRules(rules: AppMatchRules): string | null {
   return null;
 }
 
-/** 存库 JSON 是否仍是 v4 之前形态（需自动重置）。 */
+/** 存库 JSON 是否仍是当前默认之前形态（需自动重置；含缺店员通模板的 v4）。 */
 function matchRulesNeedV4Reset(raw: string, parsed: Partial<AppMatchRules>): boolean {
   const ver = Number(parsed.version ?? 0);
-  if (ver > 0 && ver < 4) return true;
+  if (ver > 0 && ver < 5) return true;
   try {
     const probe = JSON.parse(raw) as Record<string, unknown>;
     if (!Object.prototype.hasOwnProperty.call(probe, 'templates')) return true;
@@ -341,7 +351,7 @@ export async function loadAppMatchRules(env: Env): Promise<AppMatchRules> {
   if (!raw) return defaultAppMatchRules();
   try {
     const parsed = JSON.parse(raw) as Partial<AppMatchRules>;
-    // 旧库：version<4 / 无 templates / 仍含裸忽略词 → 一次性重置为 v4 默认并落库
+    // 旧库：version<5 / 无 templates / 仍含裸忽略词 → 一次性重置为当前默认并落库
     if (matchRulesNeedV4Reset(raw, parsed)) {
       const reset = await resetAppMatchRules(env);
       if (reset.code === 1 && reset.data) {
